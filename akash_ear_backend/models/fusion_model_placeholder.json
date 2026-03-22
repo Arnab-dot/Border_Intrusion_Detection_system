@@ -1,0 +1,3 @@
+{
+  "__comment": "Placeholder for the trained XGBoost fusion model. Save model here using xgb.save_model('fusion_model.json')"
+}

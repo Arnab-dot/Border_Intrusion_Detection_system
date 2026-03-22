@@ -1,0 +1,22 @@
+# Requirements for the Raspberry Pi acoustic node (acoustic_node.py)
+# Install with: pip install -r requirements_pi.txt
+
+# Audio recording from USB microphone
+sounddevice>=0.4.6
+
+# Numerical processing
+numpy>=1.24.0
+
+# HTTP client to POST to FastAPI backend
+requests>=2.31.0
+
+# TFLite runtime — MUCH lighter than full TensorFlow (~4MB vs ~500MB).
+# Strongly recommended for Raspberry Pi Zero 2 W / 3A+.
+# Install using the ARMv7/ARMv8 wheel from Google:
+#   pip install tflite-runtime
+# If tflite-runtime is unavailable for your Python version, use full TF:
+#   pip install tensorflow
+tflite-runtime>=2.13.0
+
+# Environment variable management
+python-dotenv>=1.0.0

@@ -1,0 +1,43 @@
+# ================================================================
+#  Defense Audio Classifier — requirements.txt
+#  Target : AMD Ryzen 7 7535HS (Zen 3+, 8C/16T, no discrete GPU)
+#  Python : 3.13.x   (Windows 11 / 10)
+#
+#  INSTALL:
+#    python -m pip install --upgrade pip setuptools wheel
+#    pip install -r requirements.txt
+# ================================================================
+
+# ── Core ML framework ──────────────────────────────────────────
+# tensorflow-cpu 2.20 is the first release with Python 3.13 wheels.
+# Avoids pulling in CUDA/cuDNN (~1.5 GB saved vs full tensorflow).
+# On Ryzen, uses oneDNN via OpenBLAS for AVX2-accelerated matmuls.
+tensorflow-cpu==2.20.0
+
+# ── Scientific computing ───────────────────────────────────────
+# TF 2.20 is compatible with NumPy 1.x AND 2.x — pin to 2.x for
+# better performance on Python 3.13 (native support, no shims).
+numpy==2.1.3
+scipy==1.14.1
+
+# ── Data handling ──────────────────────────────────────────────
+pandas==2.2.3
+
+# ── Machine learning utilities ─────────────────────────────────
+scikit-learn==1.5.2
+
+# ── Visualisation ──────────────────────────────────────────────
+matplotlib==3.9.4
+seaborn==0.13.2
+
+# ── HTTP client (optional backend POST) ────────────────────────
+requests==2.32.3
+
+# ── Thread budget enforcement (critical for 8-core Ryzen) ──────
+threadpoolctl==3.5.0
+
+# ── Faster CSV parsing ─────────────────────────────────────────
+pyarrow==18.1.0
+
+# ── Progress bars ──────────────────────────────────────────────
+tqdm==4.67.1
